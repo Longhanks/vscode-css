@@ -142,12 +142,12 @@
         }
 
         /* Editor area: Border left */
-        .monaco-editor .monaco-editor-background {
+        .monaco-editor:not(.chat-editor-container *, .chat-view-widget *, .search-editor-empty *, .output-view *) .monaco-editor-background {
             border-left: 1px solid var(--vscode-editorGroup-border);
         }
 
         /* Editor area: indent guide left border would double with always-visible left border from above, so hide it */
-        .monaco-editor .lines-content .core-guide-indent.lvl-0 {
+        .monaco-editor:not(.chat-editor-container *, .chat-view-widget *, .search-editor-empty *, .output-view *) .lines-content .core-guide-indent.lvl-0 {
             display: none !important;
         }
 
@@ -286,5 +286,69 @@
         /* Tabs: Hide tab dividers */
         .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-divider {
             display: none !important;
+        }
+
+        /* Agent window specific */
+
+        /* Title Bar: Active Background */
+        div#workbench\.parts\.titlebar:not(.inactive) {
+            background-color: var(--vscode-titleBar-activeBackground) !important;
+        }
+
+        /* Title Bar: Inactive Background */
+        div#workbench\.parts\.titlebar.inactive {
+            background-color: var(--vscode-titleBar-inactiveBackground) !important;
+        }
+
+        /* Title Bar: Window Icon Hover Background */
+        .monaco-workbench .part.titlebar .window-controls-container > .window-icon:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Agent Window Sidebar: Border Top */
+        .agent-sessions-workbench.modern-ui-compact .agent-sessions-container {
+            border-top: 1px solid var(--vscode-agentsPanel-border) !important;
+        }
+
+        /* Agent Session Activity Sidebar: Border Top & Background */
+        .agent-sessions-workbench.modern-ui-compact .session-activity-bar-column .session-activity-bar.docked {
+            border-top: 1px solid var(--vscode-agentsPanel-border) !important;
+            background-color: var(--vscode-activityBar-background) !important;
+        }
+
+        /* Agent Session Menus & Quick Input: Background */
+        .agent-sessions-workbench.modern-ui-frosted-glass:not(.hc-black):not(.hc-light) {
+            --modern-ui-solid-menu-background: var(--vscode-menu-background) !important;
+            --modern-ui-solid-quick-input-background: var(--vscode-quickInput-background) !important;
+        }
+
+        /* Agent Session Command Center: Background */
+        .command-center .agent-sessions-titlebar-container {
+            background-color: var(--vscode-commandCenter-background) !important;
+        }
+
+        /* Agent Session Command Center: Opacity */
+        .command-center .agent-sessions-titlebar-container .agent-sessions-titlebar-center {
+            opacity: 1.0 !important;
+        }
+
+        /* Agent Session Command Center: Inactive Titlebar Color */
+        .monaco-workbench .part.titlebar.inactive .command-center .agent-sessions-titlebar-container:not(:hover) .agent-sessions-titlebar-center {
+            color: var(--vscode-titleBar-inactiveForeground);
+        }
+
+        /* Agent Session Panel: Title/Command/Tab Bar Background */
+        .agent-sessions-workbench .part.panel > .title {
+            background-color: var(--vscode-panel-background) !important;
+        }
+
+        /* Agent Session Panel: Pane Body Background */
+        .agent-sessions-workbench .part.panel > .content .pane-body {
+            background-color: var(--vscode-panel-background) !important;
+        }
+
+        /* Agent Session Panel: Terminal Wrapper Background */
+        .agent-sessions-workbench .part.panel .terminal-wrapper {
+            background-color: var(--vscode-panel-background) !important;
         }
     </style>
