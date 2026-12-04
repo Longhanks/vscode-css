@@ -351,4 +351,22 @@
         .agent-sessions-workbench .part.panel .terminal-wrapper {
             background-color: var(--vscode-panel-background) !important;
         }
+
+        /* Actions Dropdown: Use menu theme colors */
+        .action-widget .monaco-list .monaco-list-row.action.focused:not(.option-disabled) {
+            background-color: var(--vscode-menu-selectionBackground) !important;
+            color: var(--vscode-menu-selectionForeground) !important;
+            outline: var(--vscode-menu-selectionBorder) !important;
+            outline-offset: -1px !important;
+        }
+
+        /* Actions Dropdown: Focused Item Description Foreground */
+        .action-widget .monaco-list .monaco-list-row.action.focused:not(.option-disabled) > .description {
+            color: var(--vscode-menu-selectionForeground) !important;
+        }
+
+        /* Actions Dropdown: Chat Model Picker: Focused Item Foreground */
+        .action-widget .chat-model-picker-tabbed .monaco-list-row.action.focused:not(.option-disabled) > .action-list-item-toolbar .action-item .action-label {
+            color: var(--vscode-menu-selectionForeground) !important;
+        }
     </style>
