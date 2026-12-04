@@ -142,12 +142,12 @@
         }
 
         /* Editor area: Border left */
-        .monaco-editor:not(.chat-editor-container *, .chat-view-widget *, .search-editor-empty *, .output-view *) .monaco-editor-background {
+        .monaco-editor:not(.chat-editor-container *, .chat-view-widget *, .search-editor-empty *, .output-view *, .interactive-result-code-block *) .monaco-editor-background {
             border-left: 1px solid var(--vscode-editorGroup-border);
         }
 
         /* Editor area: indent guide left border would double with always-visible left border from above, so hide it */
-        .monaco-editor:not(.chat-editor-container *, .chat-view-widget *, .search-editor-empty *, .output-view *) .lines-content .core-guide-indent.lvl-0 {
+        .monaco-editor:not(.chat-editor-container *, .chat-view-widget *, .search-editor-empty *, .output-view *, .interactive-result-code-block *) .lines-content .core-guide-indent.lvl-0 {
             display: none !important;
         }
 
