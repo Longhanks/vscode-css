@@ -214,8 +214,6 @@
                 display: none !important;
             }
 
-            /* Agent window specific */
-
             /* Title Bar: Active Background */
             .monaco-workbench .part.titlebar:not(.inactive) {
                 background-color: var(--vscode-titleBar-activeBackground) !important;
@@ -227,9 +225,13 @@
             }
 
             /* Title Bar: Window Icon Hover Background */
-            .monaco-workbench .part.titlebar .window-controls-container > .window-icon:hover {
-                background-color: rgba(0, 0, 0, 0.1);
+            .monaco-workbench .part.titlebar .window-controls-container > .window-icon:not(.window-close):hover {
+                background-color: var(--vscode-toolbar-hoverBackground, transparent);
+                outline: 1px dashed var(--vscode-toolbar-hoverOutline, transparent);
+                outline-offset: -1px;
             }
+
+            /* Agent window specific */
 
             /* Agent Window Sidebar: Border Top */
             .agent-sessions-workbench.modern-ui-compact .agent-sessions-container {
