@@ -12,6 +12,290 @@
 
 		<!-- Workbench CSS -->
 		<link rel="stylesheet" href="../../../workbench/workbench.desktop.main.css">
+
+        <style>
+            /* Hide agents banner */
+            .agents-banner {
+                display: none !important;
+            }
+
+            /* Force watches font & font size */
+            .debug-watch .expression {
+                font-family: SF Mono !important;
+                font-size: 12px !important;
+            }
+
+            /* Force variables font & font size */
+            .debug-variables .expression {
+                font-family: SF Mono !important;
+                font-size: 12px !important;
+            }
+
+            /* Force call stack font & font size */
+            .debug-call-stack .expression {
+                font-family: SF Mono !important;
+                font-size: 12px !important;
+            }
+
+            /* Menus: Remove "Add File to Chat" */
+            ul.actions-container li:has(span.action-label[aria-label="Add File to Chat"]) {
+                display: none !important;
+            }
+
+            /* Menus: Remove separator after "Add File to Chat" */
+            ul.actions-container li:has(span.action-label[aria-label="Add File to Chat"]) + li {
+                display: none !important;
+            }
+
+            /* Menus: Remove "Add Folder to Chat" */
+            ul.actions-container li:has(span.action-label[aria-label="Add Folder to Chat"]) {
+                display: none !important;
+            }
+
+            /* Menus: Remove separator after "Add Folder to Chat" */
+            ul.actions-container li:has(span.action-label[aria-label="Add Folder to Chat"]) + li {
+                display: none !important;
+            }
+
+            /* Menus: Remove "Share" */
+            ul.actions-container li:has(span.action-label[aria-label="Share"]) {
+                display: none !important;
+            }
+
+            /* Menus: Remove separator after "Share" */
+            ul.actions-container li:has(span.action-label[aria-label="Share"]) + li {
+                display: none !important;
+            }
+
+            /* Editor area: Border left */
+            .monaco-editor:not(.chat-editor-container *, .chat-view-widget *, .search-editor-empty *, .output-view *, .interactive-result-code-block *) .monaco-editor-background {
+                border-left: 1px solid var(--vscode-editorGroup-border);
+            }
+
+            /* Editor area: indent guide left border would double with always-visible left border from above, so hide it */
+            .monaco-editor:not(.chat-editor-container *, .chat-view-widget *, .search-editor-empty *, .output-view *, .interactive-result-code-block *) .lines-content .core-guide-indent.lvl-0 {
+                display: none !important;
+            }
+
+            /* Minimap: Border left */
+            .minimap.slider-always {
+                border-left: 1px solid var(--vscode-editorGroup-border);
+            }
+
+            /* Minimap: Hide shadow to the left */
+            .minimap-shadow-visible {
+                display: none !important;
+            }
+
+            /* Menus: Restore theme color support */
+            .monaco-menu .monaco-action-bar.vertical .action-item.focused > .action-menu-item {
+                background-color: var(--vscode-menu-selectionBackground) !important;
+                color: var(--vscode-menu-selectionForeground) !important;
+                outline: var(--vscode-menu-selectionBorder) !important;
+                outline-offset: -1px !important;
+            }
+
+            /* Menus: Un-round hover background color edges */
+            .monaco-menu .monaco-action-bar.vertical .action-menu-item {
+                border-radius: 4px !important;
+                height: 2em !important;
+            }
+
+            /* Menubar menus: Restore shadow */
+            .menubar-menu-items-holder.monaco-menu-container {
+                border-radius: 8px !important;
+                box-shadow: 0 2px 8px var(--vscode-widget-shadow) !important;
+            }
+
+            /* Editor: area: Make left border a single pixel */
+            .modern-ui-compact .monaco-grid-view .part.editor:not(.modal-editor-part):not(.floating-editor-outer-left) {
+                border-left: none !important;
+            }
+
+            /* Editor area: Make content full width to allow making up for pixel lost because of border squashing */
+            .modern-ui-compact .monaco-grid-view .part.editor > .content {
+                width: 100% !important;
+            }
+
+            /* Editor area: Make last view in split views of editor groups full width to make up for pixel lost because of border squashing */
+            .modern-ui-compact .monaco-grid-view .part.editor .split-view-container > div.split-view-view.visible:last-child {
+                width: 100% !important;
+            }
+
+            /* Sidebar left when activity bar is left: Make left border a single pixel */
+            .modern-ui-compact .monaco-grid-view .part.sidebar.left:not(:has(> .has-composite-bar)) {
+                border-left: none !important;
+            }
+
+            /* Sidebar right when activity bar is right: Make right border a single pixel */
+            .modern-ui-compact .monaco-grid-view .part.sidebar.right:not(:has(> .has-composite-bar)) {
+                border-right: none !important;
+            }
+
+            /* Sidebar list entries: Make up for pixel lost because of border squashing */
+            .modern-ui-compact .monaco-grid-view .part.sidebar .monaco-list-row {
+                right: calc(var(--vscode-spacing-size20) - 1px) !important;
+            }
+
+            /* Tabs: Restore bottom border, remove left padding */
+            .modern-ui-tabs .part.editor .tabs-and-actions-container {
+                --modern-ui-editor-tabs-border: var(--vscode-editorGroupHeader-tabsBorder) !important;
+                padding-left: 0px !important;
+            }
+
+            /* Tabs: Restore border in between tabs, remove rounded corners & remove border block */
+            .modern-ui-tabs .part.editor .tabs-container > .tab,
+            .modern-ui-tabs .modern-ui-editor-tab {
+                border-right: 1px solid var(--vscode-tab-border) !important;
+                border-block: none !important;
+                border-radius: 0px !important;
+            }
+
+            /* Tabs: Remove "pill" fill in order to let tabs draw their background by themselves again */
+            .tabs-container > .tab > .tab-fill {
+                display: none !important;
+            }
+
+            /* Tabs: Restore background color of inactive tab */
+            .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title.tabs {
+                background-color: var(--modern-ui-editor-tab-inactive-background) !important;
+            }
+
+            /* Tabs: Restore background color of active tab of active editor group */
+            .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.active {
+                background-color: var(--modern-ui-editor-tab-active-background) !important;
+            }
+
+            /* Tabs: Restore background color of hovering not selected tabs */
+            .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab:not(.selected):hover,
+            .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container:not(.active) > .title .tabs-container > .tab:not(.selected):hover {
+                background-color: var(--modern-ui-editor-tab-hover-background) !important;
+            }
+
+            /* Tabs: Restore background color of active tab of inactive editor group */
+            .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active {
+                /* Note: modern-ui-editor-tab-unfocused-active-background just pulls modern-ui-editor-tab-active-background at this moment... */
+                background-color: var(--modern-ui-editor-tab-unfocused-active-background) !important;
+            }
+
+            /* Tabs: Reenable top border */
+            .modern-ui-tabs.monaco-workbench .part.editor .tabs-container > .tab .tab-border-top-container {
+                display: block !important;
+                z-index: 6;
+                top: 0;
+                height: 1px;
+            }
+
+            /* Tabs: Reenable background color of top border of selected tab */
+            .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.tab-border-top > .tab-border-top-container,
+            .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.selected.tab-border-top > .tab-border-top-container {
+                background-color: var(--vscode-tab-selectedBorderTop) !important;
+            }
+
+            /* Tabs: Restore full-width dirty border top */
+            .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty.dirty-border-top > .tab-border-top-container {
+                left: 0px !important;
+                width: 100% !important;
+                border-radius: 0px !important;
+            }
+
+            /* Tabs: Reenable bottom border */
+            .modern-ui-tabs .part.editor .tabs-container > .tab .tab-border-bottom-container {
+                display: block !important;
+            }
+
+            /* Tabs: Reenable background color of bottom border of active tab */
+            .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.tab-border-bottom > .tab-border-bottom-container {
+                background-color: var(--vscode-tab-activeBorder) !important;
+            }
+
+            /* Tabs: Hide tab dividers */
+            .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-divider {
+                display: none !important;
+            }
+
+            /* Agent window specific */
+
+            /* Title Bar: Active Background */
+            div#workbench\.parts\.titlebar:not(.inactive) {
+                background-color: var(--vscode-titleBar-activeBackground) !important;
+            }
+
+            /* Title Bar: Inactive Background */
+            div#workbench\.parts\.titlebar.inactive {
+                background-color: var(--vscode-titleBar-inactiveBackground) !important;
+            }
+
+            /* Title Bar: Window Icon Hover Background */
+            .monaco-workbench .part.titlebar .window-controls-container > .window-icon:hover {
+                background-color: rgba(0, 0, 0, 0.1);
+            }
+
+            /* Agent Window Sidebar: Border Top */
+            .agent-sessions-workbench.modern-ui-compact .agent-sessions-container {
+                border-top: 1px solid var(--vscode-agentsPanel-border) !important;
+            }
+
+            /* Agent Session Activity Sidebar: Border Top & Background */
+            .agent-sessions-workbench.modern-ui-compact .session-activity-bar-column .session-activity-bar.docked {
+                border-top: 1px solid var(--vscode-agentsPanel-border) !important;
+                background-color: var(--vscode-activityBar-background) !important;
+            }
+
+            /* Agent Session Menus & Quick Input: Background */
+            .agent-sessions-workbench.modern-ui-frosted-glass:not(.hc-black):not(.hc-light) {
+                --modern-ui-solid-menu-background: var(--vscode-menu-background) !important;
+                --modern-ui-solid-quick-input-background: var(--vscode-quickInput-background) !important;
+            }
+
+            /* Agent Session Command Center: Background */
+            .command-center .agent-sessions-titlebar-container {
+                background-color: var(--vscode-commandCenter-background) !important;
+            }
+
+            /* Agent Session Command Center: Opacity */
+            .command-center .agent-sessions-titlebar-container .agent-sessions-titlebar-center {
+                opacity: 1.0 !important;
+            }
+
+            /* Agent Session Command Center: Inactive Titlebar Color */
+            .monaco-workbench .part.titlebar.inactive .command-center .agent-sessions-titlebar-container:not(:hover) .agent-sessions-titlebar-center {
+                color: var(--vscode-titleBar-inactiveForeground);
+            }
+
+            /* Agent Session Panel: Title/Command/Tab Bar Background */
+            .agent-sessions-workbench .part.panel > .title {
+                background-color: var(--vscode-panel-background) !important;
+            }
+
+            /* Agent Session Panel: Pane Body Background */
+            .agent-sessions-workbench .part.panel > .content .pane-body {
+                background-color: var(--vscode-panel-background) !important;
+            }
+
+            /* Agent Session Panel: Terminal Wrapper Background */
+            .agent-sessions-workbench .part.panel .terminal-wrapper {
+                background-color: var(--vscode-panel-background) !important;
+            }
+
+            /* Actions Dropdown: Use menu theme colors */
+            .action-widget .monaco-list .monaco-list-row.action.focused:not(.option-disabled) {
+                background-color: var(--vscode-menu-selectionBackground) !important;
+                color: var(--vscode-menu-selectionForeground) !important;
+                outline: var(--vscode-menu-selectionBorder) !important;
+                outline-offset: -1px !important;
+            }
+
+            /* Actions Dropdown: Focused Item Description Foreground */
+            .action-widget .monaco-list .monaco-list-row.action.focused:not(.option-disabled) > .description {
+                color: var(--vscode-menu-selectionForeground) !important;
+            }
+
+            /* Actions Dropdown: Chat Model Picker: Focused Item Foreground */
+            .action-widget .chat-model-picker-tabbed .monaco-list-row.action.focused:not(.option-disabled) > .action-list-item-toolbar .action-item .action-label {
+                color: var(--vscode-menu-selectionForeground) !important;
+            }
+        </style>
 	</head>
 
     <script>
@@ -86,287 +370,3 @@
 
 	<!-- Startup (do not modify order of script tags!) -->
 	<script src="./workbench.js" type="module"></script>
-
-    <style>
-        /* Hide agents banner */
-        .agents-banner {
-            display: none !important;
-        }
-
-        /* Force watches font & font size */
-        .debug-watch .expression {
-            font-family: SF Mono !important;
-            font-size: 12px !important;
-        }
-
-        /* Force variables font & font size */
-        .debug-variables .expression {
-            font-family: SF Mono !important;
-            font-size: 12px !important;
-        }
-
-        /* Force call stack font & font size */
-        .debug-call-stack .expression {
-            font-family: SF Mono !important;
-            font-size: 12px !important;
-        }
-
-        /* Menus: Remove "Add File to Chat" */
-        ul.actions-container li:has(span.action-label[aria-label="Add File to Chat"]) {
-            display: none !important;
-        }
-
-        /* Menus: Remove separator after "Add File to Chat" */
-        ul.actions-container li:has(span.action-label[aria-label="Add File to Chat"]) + li {
-            display: none !important;
-        }
-
-        /* Menus: Remove "Add Folder to Chat" */
-        ul.actions-container li:has(span.action-label[aria-label="Add Folder to Chat"]) {
-            display: none !important;
-        }
-
-        /* Menus: Remove separator after "Add Folder to Chat" */
-        ul.actions-container li:has(span.action-label[aria-label="Add Folder to Chat"]) + li {
-            display: none !important;
-        }
-
-        /* Menus: Remove "Share" */
-        ul.actions-container li:has(span.action-label[aria-label="Share"]) {
-            display: none !important;
-        }
-
-        /* Menus: Remove separator after "Share" */
-        ul.actions-container li:has(span.action-label[aria-label="Share"]) + li {
-            display: none !important;
-        }
-
-        /* Editor area: Border left */
-        .monaco-editor:not(.chat-editor-container *, .chat-view-widget *, .search-editor-empty *, .output-view *, .interactive-result-code-block *) .monaco-editor-background {
-            border-left: 1px solid var(--vscode-editorGroup-border);
-        }
-
-        /* Editor area: indent guide left border would double with always-visible left border from above, so hide it */
-        .monaco-editor:not(.chat-editor-container *, .chat-view-widget *, .search-editor-empty *, .output-view *, .interactive-result-code-block *) .lines-content .core-guide-indent.lvl-0 {
-            display: none !important;
-        }
-
-        /* Minimap: Border left */
-        .minimap.slider-always {
-            border-left: 1px solid var(--vscode-editorGroup-border);
-        }
-
-        /* Minimap: Hide shadow to the left */
-        .minimap-shadow-visible {
-            display: none !important;
-        }
-
-        /* Menus: Restore theme color support */
-        .monaco-menu .monaco-action-bar.vertical .action-item.focused > .action-menu-item {
-            background-color: var(--vscode-menu-selectionBackground) !important;
-            color: var(--vscode-menu-selectionForeground) !important;
-            outline: var(--vscode-menu-selectionBorder) !important;
-            outline-offset: -1px !important;
-        }
-
-        /* Menus: Un-round hover background color edges */
-        .monaco-menu .monaco-action-bar.vertical .action-menu-item {
-            border-radius: 4px !important;
-            height: 2em !important;
-        }
-
-        /* Menubar menus: Restore shadow */
-        .menubar-menu-items-holder.monaco-menu-container {
-            border-radius: 8px !important;
-            box-shadow: 0 2px 8px var(--vscode-widget-shadow) !important;
-        }
-
-        /* Editor: area: Make left border a single pixel */
-        .modern-ui-compact .monaco-grid-view .part.editor:not(.modal-editor-part):not(.floating-editor-outer-left) {
-            border-left: none !important;
-        }
-
-        /* Editor area: Make content full width to allow making up for pixel lost because of border squashing */
-        .modern-ui-compact .monaco-grid-view .part.editor > .content {
-            width: 100% !important;
-        }
-
-        /* Editor area: Make last view in split views of editor groups full width to make up for pixel lost because of border squashing */
-        .modern-ui-compact .monaco-grid-view .part.editor .split-view-container > div.split-view-view.visible:last-child {
-            width: 100% !important;
-        }
-
-        /* Sidebar left when activity bar is left: Make left border a single pixel */
-        .modern-ui-compact .monaco-grid-view .part.sidebar.left:not(:has(> .has-composite-bar)) {
-            border-left: none !important;
-        }
-
-        /* Sidebar right when activity bar is right: Make right border a single pixel */
-        .modern-ui-compact .monaco-grid-view .part.sidebar.right:not(:has(> .has-composite-bar)) {
-            border-right: none !important;
-        }
-
-        /* Sidebar list entries: Make up for pixel lost because of border squashing */
-        .modern-ui-compact .monaco-grid-view .part.sidebar .monaco-list-row {
-            right: calc(var(--vscode-spacing-size20) - 1px) !important;
-        }
-
-        /* Tabs: Restore bottom border, remove left padding */
-        .modern-ui-tabs .part.editor .tabs-and-actions-container {
-            --modern-ui-editor-tabs-border: var(--vscode-editorGroupHeader-tabsBorder) !important;
-            padding-left: 0px !important;
-        }
-
-        /* Tabs: Restore border in between tabs, remove rounded corners & remove border block */
-        .modern-ui-tabs .part.editor .tabs-container > .tab,
-        .modern-ui-tabs .modern-ui-editor-tab {
-            border-right: 1px solid var(--vscode-tab-border) !important;
-            border-block: none !important;
-            border-radius: 0px !important;
-        }
-
-        /* Tabs: Remove "pill" fill in order to let tabs draw their background by themselves again */
-        .tabs-container > .tab > .tab-fill {
-            display: none !important;
-        }
-
-        /* Tabs: Restore background color of inactive tab */
-        .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title.tabs {
-            background-color: var(--modern-ui-editor-tab-inactive-background) !important;
-        }
-
-        /* Tabs: Restore background color of active tab of active editor group */
-        .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab.active {
-            background-color: var(--modern-ui-editor-tab-active-background) !important;
-        }
-
-        /* Tabs: Restore background color of hovering not selected tabs */
-        .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > .tab:not(.selected):hover,
-        .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container:not(.active) > .title .tabs-container > .tab:not(.selected):hover {
-            background-color: var(--modern-ui-editor-tab-hover-background) !important;
-        }
-
-        /* Tabs: Restore background color of active tab of inactive editor group */
-        .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active {
-            /* Note: modern-ui-editor-tab-unfocused-active-background just pulls modern-ui-editor-tab-active-background at this moment... */
-            background-color: var(--modern-ui-editor-tab-unfocused-active-background) !important;
-        }
-
-        /* Tabs: Reenable top border */
-        .modern-ui-tabs.monaco-workbench .part.editor .tabs-container > .tab .tab-border-top-container {
-            display: block !important;
-            z-index: 6;
-            top: 0;
-            height: 1px;
-        }
-
-        /* Tabs: Reenable background color of top border of selected tab */
-        .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.tab-border-top > .tab-border-top-container,
-        .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.selected.tab-border-top > .tab-border-top-container {
-            background-color: var(--vscode-tab-selectedBorderTop) !important;
-        }
-
-        /* Tabs: Restore full-width dirty border top */
-        .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.dirty.dirty-border-top > .tab-border-top-container {
-            left: 0px !important;
-            width: 100% !important;
-            border-radius: 0px !important;
-        }
-
-        /* Tabs: Reenable bottom border */
-        .modern-ui-tabs .part.editor .tabs-container > .tab .tab-border-bottom-container {
-            display: block !important;
-        }
-
-        /* Tabs: Reenable background color of bottom border of active tab */
-        .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.tab-border-bottom > .tab-border-bottom-container {
-            background-color: var(--vscode-tab-activeBorder) !important;
-        }
-
-        /* Tabs: Hide tab dividers */
-        .modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-divider {
-            display: none !important;
-        }
-
-        /* Agent window specific */
-
-        /* Title Bar: Active Background */
-        div#workbench\.parts\.titlebar:not(.inactive) {
-            background-color: var(--vscode-titleBar-activeBackground) !important;
-        }
-
-        /* Title Bar: Inactive Background */
-        div#workbench\.parts\.titlebar.inactive {
-            background-color: var(--vscode-titleBar-inactiveBackground) !important;
-        }
-
-        /* Title Bar: Window Icon Hover Background */
-        .monaco-workbench .part.titlebar .window-controls-container > .window-icon:hover {
-            background-color: rgba(0, 0, 0, 0.1);
-        }
-
-        /* Agent Window Sidebar: Border Top */
-        .agent-sessions-workbench.modern-ui-compact .agent-sessions-container {
-            border-top: 1px solid var(--vscode-agentsPanel-border) !important;
-        }
-
-        /* Agent Session Activity Sidebar: Border Top & Background */
-        .agent-sessions-workbench.modern-ui-compact .session-activity-bar-column .session-activity-bar.docked {
-            border-top: 1px solid var(--vscode-agentsPanel-border) !important;
-            background-color: var(--vscode-activityBar-background) !important;
-        }
-
-        /* Agent Session Menus & Quick Input: Background */
-        .agent-sessions-workbench.modern-ui-frosted-glass:not(.hc-black):not(.hc-light) {
-            --modern-ui-solid-menu-background: var(--vscode-menu-background) !important;
-            --modern-ui-solid-quick-input-background: var(--vscode-quickInput-background) !important;
-        }
-
-        /* Agent Session Command Center: Background */
-        .command-center .agent-sessions-titlebar-container {
-            background-color: var(--vscode-commandCenter-background) !important;
-        }
-
-        /* Agent Session Command Center: Opacity */
-        .command-center .agent-sessions-titlebar-container .agent-sessions-titlebar-center {
-            opacity: 1.0 !important;
-        }
-
-        /* Agent Session Command Center: Inactive Titlebar Color */
-        .monaco-workbench .part.titlebar.inactive .command-center .agent-sessions-titlebar-container:not(:hover) .agent-sessions-titlebar-center {
-            color: var(--vscode-titleBar-inactiveForeground);
-        }
-
-        /* Agent Session Panel: Title/Command/Tab Bar Background */
-        .agent-sessions-workbench .part.panel > .title {
-            background-color: var(--vscode-panel-background) !important;
-        }
-
-        /* Agent Session Panel: Pane Body Background */
-        .agent-sessions-workbench .part.panel > .content .pane-body {
-            background-color: var(--vscode-panel-background) !important;
-        }
-
-        /* Agent Session Panel: Terminal Wrapper Background */
-        .agent-sessions-workbench .part.panel .terminal-wrapper {
-            background-color: var(--vscode-panel-background) !important;
-        }
-
-        /* Actions Dropdown: Use menu theme colors */
-        .action-widget .monaco-list .monaco-list-row.action.focused:not(.option-disabled) {
-            background-color: var(--vscode-menu-selectionBackground) !important;
-            color: var(--vscode-menu-selectionForeground) !important;
-            outline: var(--vscode-menu-selectionBorder) !important;
-            outline-offset: -1px !important;
-        }
-
-        /* Actions Dropdown: Focused Item Description Foreground */
-        .action-widget .monaco-list .monaco-list-row.action.focused:not(.option-disabled) > .description {
-            color: var(--vscode-menu-selectionForeground) !important;
-        }
-
-        /* Actions Dropdown: Chat Model Picker: Focused Item Foreground */
-        .action-widget .chat-model-picker-tabbed .monaco-list-row.action.focused:not(.option-disabled) > .action-list-item-toolbar .action-item .action-label {
-            color: var(--vscode-menu-selectionForeground) !important;
-        }
-    </style>
